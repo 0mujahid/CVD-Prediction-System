@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b14">
+  <title>CardioCheck | CVD Classification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.mjs"
+      }
+    }
+  </script>
+  <script type="module" src="{{ url_for('static', filename='cinema.js') }}"></script>
+</head>
+<body>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark"><span></span></div>
+    <p id="loader-text">LOADING ANATOMY 000%</p>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#cinema" aria-label="CardioCheck home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none"><path d="M5 19h7l3-7 5.1 14L24 17l2.2 2H31" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">CardioCheck</span>
+      <span class="brand-sub">CVD STUDY<br>VISUALISATION</span>
+    </a>
+    <p class="header-ticker"><span></span> ANATOMICAL STUDY · HEART IN MOTION</p>
+    <nav class="header-nav" aria-label="Main">
+      <a href="#cinema" data-goto-chapter="1">Anatomy</a>
+      <a href="#screening">Check</a>
+      <a href="#saved-records">History</a>
+      <a class="header-cta" href="#screening">Start check <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <section class="cinema" id="cinema" data-chapter="0" aria-label="Heart introduction">
+    <div class="cinema-stage">
+      <canvas id="heart-canvas" aria-hidden="true"></canvas>
+      <div class="stage-fallback" aria-hidden="true"><img src="{{ url_for('static', filename='heart-anatomical.png') }}" alt=""></div>
+      <div class="stage-scrim" aria-hidden="true"></div>
+      <div class="stage-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div class="hotspots" aria-hidden="true">
+        <div class="hotspot" data-anchor="aorta" data-chapter="1" data-side="right"><span class="hotspot-dot"></span><span class="hotspot-line"></span><span class="hotspot-card"><b>Aorta</b>Outflow to the body</span></div>
+        <div class="hotspot" data-anchor="pulmonary" data-chapter="1" data-side="right"><span class="hotspot-dot"></span><span class="hotspot-line"></span><span class="hotspot-card"><b>Pulmonary trunk</b>On to the lungs</span></div>
+        <div class="hotspot" data-anchor="svc" data-chapter="1" data-side="left"><span class="hotspot-dot"></span><span class="hotspot-line"></span><span class="hotspot-card"><b>Vena cava</b>Return from the body</span></div>
+        <div class="hotspot" data-anchor="surface" data-chapter="1" data-side="right"><span class="hotspot-dot"></span><span class="hotspot-line"></span><span class="hotspot-card"><b>Coronary arteries</b>The heart's own supply</span></div>
+        <div class="hotspot" data-anchor="lv" data-chapter="2" data-side="right" data-dir="down"><span class="hotspot-dot"></span><span class="hotspot-line"></span><span class="hotspot-card"><b>Left ventricle</b>The main pump</span></div>
+        <div class="hotspot" data-anchor="rv" data-chapter="2" data-side="left" data-dir="down"><span class="hotspot-dot"></span><span class="hotspot-line"></span><span class="hotspot-card"><b>Right ventricle</b>Pumps to the lungs</span></div>
+        <div class="hotspot" data-anchor="la" data-chapter="2" data-side="right"><span class="hotspot-dot"></span><span class="hotspot-line"></span><span class="hotspot-card"><b>Left atrium</b>Receives from the lungs</span></div>
+        <div class="hotspot" data-anchor="ra" data-chapter="2" data-side="left"><span class="hotspot-dot"></span><span class="hotspot-line"></span><span class="hotspot-card"><b>Right atrium</b>Receives from the body</span></div>
+      </div>
+
+      <div class="chapters">
+        <article class="chapter is-active" aria-hidden="false">
+          <p class="chapter-kicker"><span>01/05</span> Approach</p>
+          <h1>Your heart has a <em>story</em> <span class="accent">to tell.</span></h1>
+          <p class="chapter-copy">A closer look at the organ behind every check, then a guided health profile that runs the CVD classification model.</p>
+          <div class="chapter-actions">
+            <a class="pill-button" href="#screening">Start my CVD check <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#cinema" data-goto-chapter="1">Explore the heart</a>
+          </div>
+        </article>
+        <article class="chapter" aria-hidden="true">
+          <p class="chapter-kicker"><span>02/05</span> Anatomy scan</p>
+          <h2>Half muscle, <em>half</em> <span class="accent">signal.</span></h2>
+          <p class="chapter-copy">As the scan passes, the heart resolves into a hologram: the vessels that carry blood out to the body and lungs, and the arteries that feed the heart itself.</p>
+        </article>
+        <article class="chapter" aria-hidden="true">
+          <p class="chapter-kicker"><span>03/05</span> Chambers</p>
+          <h2>Four chambers, <em>one</em> <span class="accent">rhythm.</span></h2>
+          <p class="chapter-copy">The atria receive, the ventricles push. A blood pressure reading captures both: systolic at the push, diastolic in the rest between beats.</p>
+        </article>
+        <article class="chapter" aria-hidden="true">
+          <p class="chapter-kicker"><span>04/05</span> Circulation</p>
+          <h2>Every beat, <em>moving</em> <span class="accent">through you.</span></h2>
+          <p class="chapter-copy">Cholesterol, blood sugar and blood pressure all describe how blood moves through you. They make up the core of the profile you'll fill in next.</p>
+        </article>
+        <article class="chapter" aria-hidden="true">
+          <p class="chapter-kicker"><span>05/05</span> Your check</p>
+          <h2>Now, <em>your</em> <span class="accent">numbers.</span></h2>
+          <p class="chapter-copy">Fourteen details, about two minutes. The model returns a Risk or Safe class with its scores, a starting point for a conversation with your clinician.</p>
+          <div class="chapter-actions">
+            <a class="pill-button" href="#screening">Start my CVD check <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#saved-records">See saved checks</a>
+          </div>
+        </article>
+      </div>
+
+      <nav class="views" aria-label="Heart views">
+        <p class="views-title">VIEWS <span id="view-count">01</span>/05</p>
+        <ol>
+          <li><button type="button" class="is-active"><span>01</span> Approach</button></li>
+          <li><button type="button"><span>02</span> Anatomy</button></li>
+          <li><button type="button"><span>03</span> Chambers</button></li>
+          <li><button type="button"><span>04</span> Circulation</button></li>
+          <li><button type="button"><span>05</span> Your check</button></li>
+        </ol>
+      </nav>
+
+      <div class="stage-footer" aria-hidden="true">
+        <div class="scroll-hint"><span class="scroll-hint-line"></span> SCROLL TO EXPLORE</div>
+        <div class="ecg">
+          <svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 22h52l6-1 5-9 6 20 7-28 7 30 5-12h6l4 0h102" /></svg>
+          <span>72 BPM</span>
+        </div>
+        <div class="scan-meter"><span class="scan-label">SCAN</span><span class="scan-track"><span id="cinema-progress"></span></span><span id="scan-readout">000%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-shell">
+    <section id="screening" class="screening-section">
+    <header class="screening-intro">
+      <p class="chapter-kicker"><span>06</span> The check</p>
+      <h2 id="hero-title">A clearer view of <em>your</em> <span class="accent">heart health.</span></h2>
+      <p class="screening-copy">Share a few health details to see the CVD class predicted by the supplied model.</p>
+      <div class="hero-points" aria-label="What to expect">
+        <span><b>01</b> Enter your details</span>
+        <span><b>02</b> See the model result</span>
+        <span><b>03</b> Review saved checks</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <form id="prediction-form" class="form-card">
+        <div class="form-heading">
+          <div><p class="eyebrow">YOUR HEALTH PROFILE</p><h2>Let’s get started</h2><p class="form-intro">Use your most recent measurements where possible.</p></div>
+          <span class="required-note"><span class="required-star">*</span> Required</span>
+        </div>
+        <div class="completion" aria-live="polite">
+          <div class="completion-label"><span>Profile progress</span><span id="progress-count">0 of 14 complete</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Profile completion" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"><span id="progress-fill"></span></div>
+        </div>
+
+        <section class="form-section">
+          <div class="section-heading"><span class="section-number">01</span><div><h3>About you</h3><p>Basic information for the model.</p></div></div>
+          <div class="field-grid">
+            <label>Age <span class="unit">years</span><input name="age" type="number" min="18" max="120" placeholder="e.g. 45" required></label>
+            <label>Sex<select name="sex" required><option value="" disabled selected>Choose one</option><option value="F">Female</option><option value="M">Male</option></select></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading"><span class="section-number">02</span><div><h3>Body measurements</h3><p>Enter the values shown on your measurements.</p></div></div>
+          <div class="field-grid">
+            <label>Weight <span class="unit">kg</span><input name="weight_kg" type="number" min="20" max="400" step="0.1" placeholder="e.g. 68" required></label>
+            <label>Height <span class="unit">m</span><input name="height_m" type="number" min="0.8" max="2.5" step="0.01" placeholder="e.g. 1.70" required></label>
+            <label class="wide">Waist circumference <span class="unit">cm</span><input name="waist_cm" type="number" min="30" max="250" step="0.1" placeholder="Measure around your abdomen" required></label>
+          </div>
+          <p class="helper"><span class="helper-icon">↗</span> BMI and waist-to-height ratio are calculated for you.</p>
+        </section>
+
+        <section class="form-section">
+          <div class="section-heading"><span class="section-number">03</span><div><h3>Blood measurements</h3><p>Use a recent lab result or blood pressure reading.</p></div></div>
+          <div class="field-grid">
+            <label>Total cholesterol <span class="unit">mg/dL</span><input name="cholesterol" type="number" min="50" max="700" step="0.1" placeholder="e.g. 190" required></label>
+            <label>HDL cholesterol <span class="unit">mg/dL</span><input name="hdl" type="number" min="5" max="200" step="0.1" placeholder="e.g. 50" required></label>
+            <label>Fasting blood sugar <span class="unit">mg/dL</span><input name="glucose" type="number" min="20" max="800" step="0.1" placeholder="e.g. 95" required></label>
+            <label>Systolic pressure <span class="unit">mmHg</span><input name="systolic" type="number" min="50" max="300" placeholder="Top number, e.g. 120" required></label>
+            <label class="wide">Diastolic pressure <span class="unit">mmHg</span><input name="diastolic" type="number" min="30" max="200" placeholder="Bottom number, e.g. 80" required></label>
+          </div>
+          <p class="helper"><span class="helper-icon">↗</span> Pulse pressure and mean arterial pressure are calculated for you.</p>
+        </section>
+
+        <section class="form-section last-section">
+          <div class="section-heading"><span class="section-number">04</span><div><h3>Habits &amp; family history</h3><p>Choose the option that best matches you.</p></div></div>
+          <div class="field-grid">
+            <label>Do you smoke?<select name="smoking" required><option value="" disabled selected>Choose one</option><option value="N">No</option><option value="Y">Yes</option></select></label>
+            <label>Do you have diabetes?<select name="diabetes" required><option value="" disabled selected>Choose one</option><option value="N">No</option><option value="Y">Yes</option></select></label>
+            <label>Physical activity<select name="activity" required><option value="" disabled selected>Choose one</option><option>Low</option><option>Moderate</option><option>High</option></select></label>
+            <label>Family history of CVD?<select name="family_history" required><option value="" disabled selected>Choose one</option><option value="N">No</option><option value="Y">Yes</option></select></label>
+          </div>
+        </section>
+
+        <div id="error-message" class="message error" role="alert" hidden></div>
+        <button id="submit-button" class="submit-button" type="submit"><span>Show my CVD classification</span><span class="button-arrow" aria-hidden="true">→</span></button>
+        <p class="form-footnote"><span aria-hidden="true">🔒</span> Completed checks are saved locally so you can review them below.</p>
+      </form>
+
+      <aside class="side-column">
+        <section id="result-card" class="result-card" aria-live="polite" aria-atomic="true">
+          <div class="result-topline"><span class="result-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 30S5 22 5 13c0-4 3-7 7-7 3 0 5 2 6 4 1-2 3-4 6-4 4 0 7 3 7 7 0 9-13 17-13 17Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 18h6l2-4 4 9 3-5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="live-label"><span></span> MODEL READY</span></div>
+          <p class="eyebrow">YOUR CVD RESULT</p>
+          <h2>Ready when<br>you are.</h2>
+          <p class="result-copy">Complete your profile, then your model classification will appear here.</p>
+          <div class="result-divider"></div>
+          <div class="score-intro"><span>What you’ll see</span><span>Risk + Safe class scores</span></div>
+          <p class="result-small">The result reflects the supplied model’s output for the details entered.</p>
+        </section>
+        <section class="notice-card">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <div><h3>Not a diagnosis</h3><p>This model can’t confirm or rule out CVD. If you have concerns, talk with a qualified healthcare professional.</p></div>
+        </section>
+        <div class="side-footnote"><span class="side-heart">♥</span><p>Heart health is personal. Use this result as information to discuss with a clinician.</p></div>
+      </aside>
+    </div>
+
+    <section class="records-section" id="saved-records" aria-labelledby="records-title">
+      <div class="records-heading">
+        <div><p class="eyebrow">YOUR PERSONAL HISTORY</p><h2 id="records-title">Saved CVD checks</h2><p>Review the checks you’ve completed in this browser.</p></div>
+        <span class="records-count" id="records-count">0 saved checks</span>
+      </div>
+      <div id="records-empty" class="records-empty"><span class="empty-heart" aria-hidden="true">♡</span><div><h3>Your history starts here</h3><p>After you complete a CVD check, its result and entered measurements will appear in this list.</p></div></div>
+      <div id="records-list" class="records-list"></div>
+      <p class="records-privacy">Records are stored in this app’s local database and are linked to this browser session. Avoid using this on a shared device.</p>
+    </section>
+    </section>
+    <footer><span class="footer-brand">CardioCheck</span><span>Care starts with understanding.</span><span>Scores are model outputs, not a diagnosis.</span></footer>
+  </main>
+
+  <script>
+    const form = document.querySelector('#prediction-form');
+    const resultCard = document.querySelector('#result-card');
+    const errorMessage = document.querySelector('#error-message');
+    const button = document.querySelector('#submit-button');
+    const progressFill = document.querySelector('#progress-fill');
+    const progressCount = document.querySelector('#progress-count');
+    const progressBar = document.querySelector('.progress-track');
+    const recordsList = document.querySelector('#records-list');
+    const recordsEmpty = document.querySelector('#records-empty');
+    const recordsCount = document.querySelector('#records-count');
+    const entryFields = [...form.querySelectorAll('input, select')];
+
+    const revealTargets = document.querySelectorAll('.screening-intro, .layout, .records-section');
+    if ('IntersectionObserver' in window) {
+      revealTargets.forEach((element) => element.classList.add('scroll-reveal'));
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    }
+
+    function updateProgress() {
+      const complete = entryFields.filter((field) => field.value.trim() !== '').length;
+      const percent = Math.round((complete / entryFields.length) * 100);
+      progressCount.textContent = `${complete} of ${entryFields.length} complete`;
+      progressFill.style.width = `${percent}%`;
+      progressBar.setAttribute('aria-valuenow', complete);
+    }
+    form.addEventListener('input', updateProgress);
+    form.addEventListener('change', updateProgress);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorMessage.hidden = true;
+      button.disabled = true;
+      button.querySelector('span:first-child').textContent = 'Preparing your result…';
+      try {
+        const response = await fetch('/predict', { method: 'POST', body: new FormData(form) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Prediction failed. Please check your entries and try again.');
+        renderResult(data);
+        await loadRecords();
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (error) {
+        errorMessage.textContent = error.message;
+        errorMessage.hidden = false;
+        errorMessage.focus();
+      } finally {
+        button.disabled = false;
+        button.querySelector('span:first-child').textContent = 'Show my CVD classification';
+      }
+    });
+
+    function renderResult(data) {
+      const prediction = String(data.prediction);
+      const isRisk = prediction.toLowerCase() === 'risk';
+      resultCard.className = `result-card has-result ${isRisk ? 'risk-result' : 'safe-result'}`;
+      resultCard.replaceChildren();
+
+      const topline = document.createElement('div'); topline.className = 'result-topline';
+      const icon = document.createElement('span'); icon.className = 'result-icon'; icon.setAttribute('aria-hidden', 'true'); icon.textContent = isRisk ? '!' : '✓';
+      const ready = document.createElement('span'); ready.className = 'live-label'; ready.innerHTML = '<span></span> RESULT READY';
+      topline.append(icon, ready);
+      const eyebrow = document.createElement('p'); eyebrow.className = 'eyebrow'; eyebrow.textContent = 'PREDICTED CVD CLASS';
+      const title = document.createElement('h2'); title.className = 'prediction-label'; title.textContent = prediction;
+      const copy = document.createElement('p'); copy.className = 'result-copy';
+      copy.textContent = isRisk
+        ? 'The model returned the Risk class. Please discuss this result with a qualified healthcare professional.'
+        : 'The model returned the Safe class. This result cannot rule out cardiovascular disease.';
+      resultCard.append(topline, eyebrow, title, copy);
+
+      if (data.probabilities && data.probabilities.length) {
+        const divider = document.createElement('div'); divider.className = 'result-divider'; resultCard.append(divider);
+        const heading = document.createElement('p'); heading.className = 'probability-heading'; heading.textContent = 'MODEL CLASS SCORES'; resultCard.append(heading);
+        data.probabilities.forEach((item) => {
+          const row = document.createElement('div'); row.className = `score-row ${String(item.label).toLowerCase()}-score`;
+          const labels = document.createElement('div'); labels.className = 'score-labels';
+          const label = document.createElement('span'); label.textContent = item.label;
+          const percent = document.createElement('span'); percent.textContent = `${item.percent}%`;
+          labels.append(label, percent);
+          const track = document.createElement('div'); track.className = 'score-track'; track.setAttribute('aria-label', `${item.label}: ${item.percent}%`);
+          const fill = document.createElement('div'); fill.className = 'score-fill'; fill.style.width = `${Math.max(0, Math.min(100, item.percent))}%`;
+          track.append(fill); row.append(labels, track); resultCard.append(row);
+        });
+      }
+      const note = document.createElement('p'); note.className = 'result-small'; note.textContent = 'Class scores are model outputs, not clinical probabilities or a diagnosis.';
+      resultCard.append(note);
+      const historyLink = document.createElement('a'); historyLink.className = 'history-link'; historyLink.href = '#saved-records'; historyLink.textContent = 'View saved checks ↓';
+      resultCard.append(historyLink);
+    }
+
+    const fieldLabels = {
+      'Sex': 'Sex', 'Age': 'Age', 'Weight (kg)': 'Weight', 'Height (m)': 'Height',
+      'Abdominal Circumference (cm)': 'Waist circumference', 'Total Cholesterol (mg/dL)': 'Total cholesterol',
+      'HDL (mg/dL)': 'HDL cholesterol', 'Fasting Blood Sugar (mg/dL)': 'Fasting blood sugar',
+      'Smoking Status': 'Smoking', 'Diabetes Status': 'Diabetes', 'Physical Activity Level': 'Physical activity',
+      'Family History of CVD': 'Family history of CVD', 'Systolic_BP': 'Systolic pressure',
+      'Diastolic_BP': 'Diastolic pressure', 'BMI_Calculated': 'Calculated BMI',
+      'Waist_Height_Ratio_Calculated': 'Waist-to-height ratio', 'Pulse_Pressure': 'Pulse pressure',
+      'Mean_Arterial_Pressure': 'Mean arterial pressure'
+    };
+    const preferredFieldOrder = Object.keys(fieldLabels);
+
+    async function loadRecords() {
+      const response = await fetch('/api/records');
+      if (!response.ok) throw new Error('Saved checks could not be loaded.');
+      const records = await response.json();
+      recordsList.replaceChildren();
+      recordsEmpty.hidden = records.length > 0;
+      recordsCount.textContent = `${records.length} saved ${records.length === 1 ? 'check' : 'checks'}`;
+      records.forEach((record) => recordsList.append(createRecordCard(record)));
+    }
+
+    function createRecordCard(record) {
+      const isRisk = String(record.prediction).toLowerCase() === 'risk';
+      const card = document.createElement('article'); card.className = `history-card ${isRisk ? 'history-risk' : 'history-safe'}`;
+      const header = document.createElement('div'); header.className = 'history-card-header';
+      const meta = document.createElement('div');
+      const name = document.createElement('p'); name.className = 'history-name'; name.textContent = `CVD check #${record.id}`;
+      const date = document.createElement('p'); date.className = 'history-date'; date.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(record.created_at));
+      meta.append(name, date);
+      const badge = document.createElement('span'); badge.className = 'history-badge'; badge.textContent = record.prediction;
+      header.append(meta, badge);
+
+      const scores = document.createElement('div'); scores.className = 'history-scores';
+      record.probabilities.forEach((item) => {
+        const score = document.createElement('span'); score.textContent = `${item.label} ${item.percent}%`; scores.append(score);
+      });
+
+      const details = document.createElement('details'); details.className = 'history-details';
+      const summary = document.createElement('summary'); summary.textContent = 'View measurements and details';
+      const list = document.createElement('dl'); list.className = 'record-fields';
+      preferredFieldOrder.forEach((key) => {
+        if (!(key in record.values)) return;
+        const term = document.createElement('dt'); term.textContent = fieldLabels[key];
+        const value = document.createElement('dd');
+        let shown = record.values[key];
+        if (key === 'Sex') shown = shown === 'F' ? 'Female' : 'Male';
+        if (['Smoking Status', 'Diabetes Status', 'Family History of CVD'].includes(key)) shown = shown === 'Y' ? 'Yes' : 'No';
+        if (key === 'Height (m)') shown = `${Number(shown).toFixed(2)} m`;
+        else if (key.includes('mg/dL')) shown = `${shown} mg/dL`;
+        else if (key.includes('cm)')) shown = `${shown} cm`;
+        else if (key === 'Weight (kg)') shown = `${shown} kg`;
+        else if (key === 'Systolic_BP' || key === 'Diastolic_BP') shown = `${shown} mmHg`;
+        value.textContent = String(shown);
+        list.append(term, value);
+      });
+      details.append(summary, list);
+      card.append(header, scores, details);
+      return card;
+    }
+
+    loadRecords().catch(() => {
+      recordsEmpty.hidden = false;
+      recordsEmpty.querySelector('h3').textContent = 'History is unavailable right now';
+      recordsEmpty.querySelector('p').textContent = 'Try refreshing this page to load your saved checks.';
+    });
+  </script>
+</body>
+</html>
